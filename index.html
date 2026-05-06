@@ -86,11 +86,11 @@
     <input type="text" id="setup-name" placeholder="e.g. Thomas" />
   </div>
   <div class="form-group">
-    <label>Current Weight (kg)</label>
+    <label>Current Weight (lbs)</label>
     <input type="number" id="setup-current" placeholder="e.g. 90" step="0.1" min="1" />
   </div>
   <div class="form-group">
-    <label>Goal Weight (kg)</label>
+    <label>Goal Weight (lbs)</label>
     <input type="number" id="setup-goal" placeholder="e.g. 75" step="0.1" min="1" />
   </div>
   <div class="form-group">
@@ -118,7 +118,7 @@
     <div class="stat-card">
       <div class="label">Goal Weight</div>
       <div class="value" id="stat-goal">&#8212;</div>
-      <div class="sub" id="stat-remaining">&#8212; kg to go</div>
+      <div class="sub" id="stat-remaining">&#8212; lbs to go</div>
     </div>
     <div class="stat-card accent">
       <div class="label">Calories Today</div>
@@ -130,7 +130,7 @@
     </div>
     <div class="stat-card">
       <div class="label">Total Lost</div>
-      <div class="value" id="stat-lost">0 kg</div>
+      <div class="value" id="stat-lost">0 lbs</div>
       <div class="sub" id="stat-days">0 entries</div>
     </div>
   </div>
@@ -144,7 +144,7 @@
       </div>
       <div class="input-row">
         <div class="form-group">
-          <label>Weight (kg)</label>
+          <label>Weight (lbs)</label>
           <input type="number" id="weight-value" placeholder="e.g. 89.5" step="0.1" min="1" />
         </div>
         <button class="btn btn-green btn-sm" onclick="logWeight()">Add</button>
@@ -242,21 +242,21 @@
     const latest = sorted[sorted.length - 1];
     const prev = sorted[sorted.length - 2];
     if (latest) {
-      document.getElementById('stat-current').textContent = latest.weight.toFixed(1) + ' kg';
+      document.getElementById('stat-current').textContent = latest.weight.toFixed(1) + ' lbs';
       if (prev) {
         const diff = (latest.weight - prev.weight).toFixed(1);
         const sign = diff > 0 ? '+' : '';
-        document.getElementById('stat-change').textContent = sign + diff + ' kg since last entry';
+        document.getElementById('stat-change').textContent = sign + diff + ' lbs since last entry';
       } else { document.getElementById('stat-change').textContent = 'Starting weight'; }
     }
-    document.getElementById('stat-goal').textContent = profile.goalWeight.toFixed(1) + ' kg';
+    document.getElementById('stat-goal').textContent = profile.goalWeight.toFixed(1) + ' lbs';
     if (latest) {
       const rem = (latest.weight - profile.goalWeight).toFixed(1);
-      document.getElementById('stat-remaining').textContent = rem > 0 ? rem + ' kg to go' : 'Goal reached!';
+      document.getElementById('stat-remaining').textContent = rem > 0 ? rem + ' lbs to go' : 'Goal reached!';
     }
     if (latest) {
       const lost = Math.max(0, profile.startWeight - latest.weight).toFixed(1);
-      document.getElementById('stat-lost').textContent = lost + ' kg';
+      document.getElementById('stat-lost').textContent = lost + ' lbs';
     }
     document.getElementById('stat-days').textContent = sorted.length + ' weight entries';
     if (latest && latest.weight <= profile.goalWeight) { document.getElementById('goal-banner').style.display = 'flex'; }
@@ -320,11 +320,11 @@
         const diff = (entry.weight - next.weight).toFixed(1);
         const sign = diff > 0 ? '+' : '';
         const cls = diff <= 0 ? 'badge-green' : 'badge-red';
-        changeBadge = '<span class="badge ' + cls + '">' + sign + diff + ' kg</span>';
+        changeBadge = '<span class="badge ' + cls + '">' + sign + diff + ' lbs</span>';
       } else { changeBadge = '<span class="badge badge-blue">Start</span>'; }
       const origIdx = weightLog.findIndex(e => e.date === entry.date && e.weight === entry.weight);
       const tr = document.createElement('tr');
-      tr.innerHTML = '<td>' + formatDate(entry.date) + '</td><td><strong>' + entry.weight.toFixed(1) + ' kg</strong></td><td>' + changeBadge + '</td><td><button class="delete-btn" onclick="deleteWeight(' + origIdx + ')">&#10005;</button></td>';
+      tr.innerHTML = '<td>' + formatDate(entry.date) + '</td><td><strong>' + entry.weight.toFixed(1) + ' lbs</strong></td><td>' + changeBadge + '</td><td><button class="delete-btn" onclick="deleteWeight(' + origIdx + ')">&#10005;</button></td>';
       tbody.appendChild(tr);
     });
   }
@@ -357,14 +357,14 @@
       data: {
         labels,
         datasets: [
-          { label: 'Weight (kg)', data, borderColor: '#667eea', backgroundColor: 'rgba(102,126,234,0.1)', fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#667eea', pointBorderColor: 'white', pointBorderWidth: 2 },
+          { label: 'Weight (lbs)', data, borderColor: '#667eea', backgroundColor: 'rgba(102,126,234,0.1)', fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#667eea', pointBorderColor: 'white', pointBorderWidth: 2 },
           { label: 'Goal', data: goalLine, borderColor: '#48bb78', borderDash: [6, 4], borderWidth: 2, pointRadius: 0, fill: false }
         ]
       },
       options: {
         responsive: true,
-        plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(1) + ' kg' } } },
-        scales: { y: { title: { display: true, text: 'Weight (kg)' }, ticks: { callback: v => v + ' kg' } } }
+        plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(1) + ' lbs' } } },
+        scales: { y: { title: { display: true, text: 'Weight (lbs)' }, ticks: { callback: v => v + ' lbs' } } }
       }
     });
   }
